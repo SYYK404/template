@@ -1,34 +1,28 @@
-const path = require('path')
 const { merge } = require('webpack-merge')
-const baseConfig = require('./webpack.dev.js')
-const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
-const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer')
+const baseConfig = require('../webpack.config')
 
 module.exports = merge(baseConfig, {
   mode: 'production',
   devtool: false,
-  output: {
-    path: path.resolve(__dirname, '../dist'),
-    filename: 'static/js/[name].[contenthash:8].js',
-    chunkFilename: 'static/js/[name].[contenthash:8].chunk.js',
-  },
   module: {
     rules: [
       {
-        test: /\.css$/,
+        test: /\.css$/i,
         use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader'],
       },
       {
-        test: /\.scss$/,
+        test: /\.s[ac]ss$/i,
         use: [
           MiniCssExtractPlugin.loader,
           'css-loader',
+          'postcss-loader',
           {
             loader: 'sass-loader',
             options: {
-              additionalData: `@import "@/styles/variables.scss";`,
+              additionalData: '@use "@/styles/variables.scss" as *;',
             },
           },
         ],
@@ -36,7 +30,6 @@ module.exports = merge(baseConfig, {
     ],
   },
   optimization: {
-    minimize: true,
     minimizer: [
       new TerserPlugin({
         terserOptions: {
@@ -51,11 +44,6 @@ module.exports = merge(baseConfig, {
     splitChunks: {
       chunks: 'all',
       cacheGroups: {
-        vendors: {
-          test: /[\\/]node_modules[\\/]/,
-          priority: -10,
-          name: 'vendors',
-        },
         vue: {
           test: /[\\/]node_modules[\\/]vue[\\/]/,
           priority: 20,
@@ -69,14 +57,5 @@ module.exports = merge(baseConfig, {
       filename: 'static/css/[name].[contenthash:8].css',
       chunkFilename: 'static/css/[name].[contenthash:8].chunk.css',
     }),
-    new BundleAnalyzerPlugin({
-      analyzerMode: 'static',
-      openAnalyzer: false,
-    }),
   ],
-  performance: {
-    maxAssetSize: 1024 * 1024,
-    maxEntrypointSize: 1024 * 1024,
-    hints: 'warning',
-  },
 })

@@ -1,36 +1,23 @@
-# Vue 3 + TypeScript + Webpack Template
+# Vue 3.5 + TypeScript + Webpack
 
-A modern Vue 3 template with TypeScript and Webpack 5 for production-grade applications.
+Compatibility-maintained Vue template for projects that require Webpack. For new client-side applications, prefer `vue3-ts-vite/`.
+
+## Requirements
+
+- Node.js 22.x
+- npm 10 or later
 
 ## Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm start
-
-# Build for production
-npm run build
-
-# Run linting
 npm run lint
-
-# Run style linting
 npm run lint:style
-
-# Format code
-npm run format
+npm run format:check
+npm run typecheck
+npm test
+npm run build
 ```
 
-## Features
-
-- 🖖 Vue 3 Composition API with `<script setup>`
-- 📘 TypeScript with strict mode enabled
-- 📦 Webpack 5 with modern bundling
-- 🎨 SCSS support with global variables
-- 🔧 ESLint + Prettier + Stylelint
-- 📦 Path aliases (@/*)
-- 🚀 Code splitting and optimization
-- 🌍 Modern browser support
+Use `npm run format` only when you want Prettier to modify files. The development server proxies `/api` requests to `http://localhost:8080`.

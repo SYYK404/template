@@ -10,13 +10,11 @@ const increment = () => {
 
 <template>
   <div class="app">
-    <h1>Vue 3 + TypeScript + Vite</h1>
+    <h1>Vue 3.5 + TypeScript + Vite</h1>
     <div class="card">
       <button type="button" @click="increment">count is {{ count }}</button>
     </div>
-    <p class="read-the-docs">
-      Click on the Vite and Vue logos to learn more
-    </p>
+    <p class="read-the-docs">Click on the Vite and Vue logos to learn more</p>
   </div>
 </template>
 

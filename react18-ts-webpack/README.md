@@ -1,36 +1,23 @@
-# React 18 + TypeScript + Webpack Template
+# React 19 + TypeScript + Webpack
 
-A modern React 18 template with TypeScript and Webpack 5 for production-grade applications.
+Compatibility-maintained React template for projects that require Webpack. For new client-side applications, prefer `react18-ts-vite/`.
+
+## Requirements
+
+- Node.js 22.x
+- npm 10 or later
 
 ## Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm start
-
-# Build for production
-npm run build
-
-# Run linting
 npm run lint
-
-# Run style linting
 npm run lint:style
-
-# Format code
-npm run format
+npm run format:check
+npm run typecheck
+npm test
+npm run build
 ```
 
-## Features
-
-- ⚛️ React 18 with hooks and concurrent features
-- 📘 TypeScript with strict mode enabled
-- 📦 Webpack 5 with modern bundling
-- 🎨 SCSS support
-- 🔧 ESLint + Prettier + Stylelint
-- 📦 Path aliases (@/*)
-- 🚀 Code splitting and optimization
-- 🌍 Modern browser support
+Use `npm run format` only when you want Prettier to modify files. The development server proxies `/api` requests to `http://localhost:8080`.

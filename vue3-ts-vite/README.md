@@ -1,38 +1,24 @@
-# Vue 3 + TypeScript + Vite Template
+# Vue 3.5 + TypeScript + Vite
 
-A modern Vue 3 template with TypeScript and Vite for fast development.
+Default Vue client-side template for new applications. It uses Vue 3.5, TypeScript 6, Vite 8, ESLint, Stylelint, Prettier, Vitest, and Testing Library.
+
+## Requirements
+
+- Node.js 22.x
+- npm 10 or later
 
 ## Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Run linting
 npm run lint
-
-# Run style linting
 npm run lint:style
-
-# Format code
-npm run format
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+npm run preview
 ```
 
-## Features
-
-- ⚡️ Vite 5 for lightning-fast HMR
-- 🖖 Vue 3 Composition API with `<script setup>`
-- 📘 TypeScript with strict mode enabled
-- 🎨 SCSS support with global variables
-- 🔧 ESLint + Prettier + Stylelint
-- 📦 Path aliases (@/*)
-- 🌍 Modern browser support
+Use `npm run format` only when you want Prettier to modify files. The development server proxies `/api` requests to `http://localhost:8080`.

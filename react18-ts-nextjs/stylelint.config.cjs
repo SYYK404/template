@@ -1,5 +1,5 @@
-export default {
-  extends: ['stylelint-config-standard-scss', 'stylelint-config-prettier'],
+module.exports = {
+  extends: ['stylelint-config-standard-scss'],
   rules: {
     'selector-class-pattern': null,
     'at-rule-no-unknown': [

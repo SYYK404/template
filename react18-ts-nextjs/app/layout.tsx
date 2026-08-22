@@ -3,14 +3,10 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Next.js + TypeScript Template',
-  description: 'React 18 + TypeScript + Next.js',
+  description: 'React 19 + TypeScript + Next.js 16',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>{children}</body>

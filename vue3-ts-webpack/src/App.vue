@@ -10,13 +10,11 @@ const increment = () => {
 
 <template>
   <div class="app">
-    <h1>Vue 3 + TypeScript + Webpack</h1>
+    <h1>Vue 3.5 + TypeScript + Webpack</h1>
     <div class="card">
       <button type="button" @click="increment">count is {{ count }}</button>
     </div>
-    <p class="read-the-docs">
-      Vue 3 with Composition API
-    </p>
+    <p class="read-the-docs">Compatibility-maintained Webpack template</p>
   </div>
 </template>
 

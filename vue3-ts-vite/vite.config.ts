@@ -1,25 +1,19 @@
-import { defineConfig } from 'vite'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
-import path from 'path'
+import { defineConfig } from 'vitest/config'
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@/components': path.resolve(__dirname, './src/components'),
-      '@/utils': path.resolve(__dirname, './src/utils'),
-      '@/composables': path.resolve(__dirname, './src/composables'),
-      '@/assets': path.resolve(__dirname, './src/assets'),
-      '@/styles': path.resolve(__dirname, './src/styles'),
-      '@/views': path.resolve(__dirname, './src/views'),
-      '@/router': path.resolve(__dirname, './src/router'),
-      '@/stores': path.resolve(__dirname, './src/stores'),
+      '@': path.resolve(rootDir, './src'),
     },
   },
   server: {
     port: 3000,
-    open: true,
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
@@ -30,19 +24,16 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "@/styles/variables.scss";`,
+        additionalData: '@use "@/styles/variables.scss" as *;',
       },
     },
   },
   build: {
-    outDir: 'dist',
     sourcemap: false,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'vue-vendor': ['vue'],
-        },
-      },
-    },
+  },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/test/setup.ts',
   },
 })

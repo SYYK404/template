@@ -1,5 +1,5 @@
 export default {
-  extends: ['stylelint-config-standard-scss', 'stylelint-config-prettier', 'stylelint-config-recommended-vue'],
+  extends: ['stylelint-config-standard-scss', 'stylelint-config-recommended-vue'],
   rules: {
     'selector-class-pattern': null,
     'selector-pseudo-class-no-unknown': [
@@ -20,6 +20,5 @@ export default {
         ignoreAtRules: ['tailwind', 'apply', 'layer', 'responsive', 'variants', 'screen'],
       },
     ],
-    'vue/multi-word-component-names': 'off',
   },
 }

@@ -1,10 +1,12 @@
 const path = require('path')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+
+const sourceDirectory = path.resolve(__dirname, 'src')
 
 module.exports = {
-  mode: 'development',
-  entry: path.resolve(__dirname, '../src/index.tsx'),
+  entry: path.resolve(sourceDirectory, 'index.tsx'),
   output: {
-    path: path.resolve(__dirname, '../dist'),
+    path: path.resolve(__dirname, 'dist'),
     filename: 'static/js/[name].[contenthash:8].js',
     chunkFilename: 'static/js/[name].[contenthash:8].chunk.js',
     clean: true,
@@ -12,31 +14,23 @@ module.exports = {
   resolve: {
     extensions: ['.tsx', '.ts', '.js', '.json'],
     alias: {
-      '@': path.resolve(__dirname, '../src'),
-      '@/components': path.resolve(__dirname, '../src/components'),
-      '@/utils': path.resolve(__dirname, '../src/utils'),
-      '@/hooks': path.resolve(__dirname, '../src/hooks'),
-      '@/assets': path.resolve(__dirname, '../src/assets'),
-      '@/styles': path.resolve(__dirname, '../src/styles'),
+      '@': sourceDirectory,
+      '@/components': path.resolve(sourceDirectory, 'components'),
+      '@/utils': path.resolve(sourceDirectory, 'utils'),
+      '@/hooks': path.resolve(sourceDirectory, 'hooks'),
+      '@/assets': path.resolve(sourceDirectory, 'assets'),
+      '@/styles': path.resolve(sourceDirectory, 'styles'),
     },
   },
   module: {
     rules: [
       {
-        test: /\.(ts|tsx|js)$/,
+        test: /\.[jt]sx?$/,
         exclude: /node_modules/,
-        loader: 'babel-loader',
+        use: 'babel-loader',
       },
       {
-        test: /\.css$/,
-        use: ['style-loader', 'css-loader', 'postcss-loader'],
-      },
-      {
-        test: /\.scss$/,
-        use: ['style-loader', 'css-loader', 'postcss-loader', 'sass-loader'],
-      },
-      {
-        test: /\.(png|jpg|jpeg|gif|webp|svg)$/,
+        test: /\.(png|jpe?g|gif|webp|svg)$/i,
         type: 'asset',
         parser: {
           dataUrlCondition: {
@@ -51,22 +45,7 @@ module.exports = {
   },
   plugins: [
     new HtmlWebpackPlugin({
-      template: path.resolve(__dirname, '../public/index.html'),
-      favicon: path.resolve(__dirname, '../public/favicon.ico'),
-      inject: true,
-      minify: false,
+      template: path.resolve(__dirname, 'public/index.html'),
     }),
   ],
-  devServer: {
-    port: 3000,
-    open: true,
-    hot: true,
-    historyApiFallback: true,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:8080',
-        changeOrigin: true,
-      },
-    },
-  },
 }

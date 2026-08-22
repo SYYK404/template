@@ -1,66 +1,28 @@
-# React 18 + TypeScript + Next.js Template
+# React 19 + TypeScript + Next.js 16
 
-A modern Next.js 14 template with TypeScript and App Router for full-stack React applications.
+Full-stack React template using the Next.js App Router. It includes a server component page, a client component interaction, a health-check route, and a server-only environment variable example.
+
+## Requirements
+
+- Node.js 22.x
+- npm 10 or later
 
 ## Commands
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm run start
-
-# Run linting
 npm run lint
-
-# Run style linting
 npm run lint:style
-
-# Format code
-npm run format
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+npm run start
 ```
 
-## Features
+## Environment variables
 
-- ⚛️ React 18.3.1 with Server Components and Client Components
-- 📘 TypeScript with strict mode enabled
-- 🚀 Next.js 14.2.5 with App Router
-- 🎨 SCSS support
-- 🔧 ESLint + Prettier + Stylelint
-- 📦 Path aliases (@/*)
-- 🌍 Modern browser support
-- ⚡ SWC compiler for fast builds
-- 🖼️ Image optimization
-- 🔒 Environment variables support
+Copy `.env.example` to `.env.local` and set `APP_NAME` as needed. `APP_NAME` is read only on the server and empty values are rejected. Do not use the `NEXT_PUBLIC_` prefix for secrets.
 
-## Project Structure
-
-```
-app/
-├── layout.tsx    # Root layout
-├── page.tsx      # Home page
-└── globals.css   # Global styles
-src/              # Source code (optional)
-public/           # Static assets
-```
-
-## Environment Variables
-
-Create a `.env.local` file:
-```
-NEXT_PUBLIC_API_URL=http://localhost:3001
-```
-
-## Notes
-
-- Next.js has its own build system (Turbopack/Webpack), not Vite
-- Uses App Router (new in Next.js 13+)
-- Supports Server Components (default) and Client Components ('use client')
-- Auto-imports are configured for `react`, `next/link`, `next/image`, etc.
+The health-check route is available at `/api/health`.
